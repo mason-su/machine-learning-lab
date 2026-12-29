@@ -1,0 +1,64 @@
+{
+  "source": "outputs/hyperparameters/comprehensive/full_2026/summary.csv and epoch_history.csv",
+  "scope": "patterns, optimizers, regularization, initialization, schedulers",
+  "n": 1344,
+  "completed": 1338,
+  "failed": 6,
+  "reached_90_best_val": 1272,
+  "final_ge_97": 570,
+  "highest_final_val_acc": 0.9814,
+  "outcomes_by_suite": {
+    "patterns": {"n": 456, "failed": 5, "never90": 5, "ge90": 446, "final97": 116},
+    "optimizers": {"n": 240, "failed": 1, "never90": 5, "ge90": 234, "final97": 126},
+    "regularization": {"n": 240, "failed": 0, "never90": 15, "ge90": 225, "final97": 116},
+    "initialization": {"n": 192, "failed": 0, "never90": 41, "ge90": 151, "final97": 48},
+    "schedulers": {"n": 216, "failed": 0, "never90": 0, "ge90": 216, "final97": 164}
+  },
+  "pattern_median_final_val_acc": {
+    "constant": 0.9646,
+    "decreasing": 0.9652,
+    "bottleneck": 0.9650,
+    "increasing": 0.9494
+  },
+  "pattern_median_parameters": {
+    "constant": 103306,
+    "decreasing": 85868.5,
+    "bottleneck": 88626.5,
+    "increasing": 30140.5
+  },
+  "pattern_matched_vs_constant": {
+    "decreasing": {"n": 118, "median_delta_pp": -0.15, "wins": 42, "losses": 74, "ties": 2},
+    "increasing": {"n": 118, "median_delta_pp": -1.29, "wins": 4, "losses": 114, "ties": 0},
+    "bottleneck": {"n": 92, "median_delta_pp": -0.17, "wins": 31, "losses": 60, "ties": 1}
+  },
+  "adam_adamw_identical_pairs": 48,
+  "dropout_mean_final_val_acc": {
+    "0.0": 0.971867,
+    "0.1": 0.973513,
+    "0.2": 0.971062,
+    "0.4": 0.946688,
+    "0.5": 0.908100
+  },
+  "dropout_mean_gap_pp": {
+    "0.0": 2.001477,
+    "0.1": 1.755379,
+    "0.2": 1.691212,
+    "0.4": 1.422879,
+    "0.5": 1.147689
+  },
+  "small_init_ge90_by_depth": {
+    "1": "16/16",
+    "3": "7/16",
+    "5": "0/16",
+    "8": "0/16"
+  },
+  "scheduler_final97": {
+    "constant": "47/72",
+    "cosine": "58/72",
+    "step": "59/72"
+  },
+  "late_improving_effective_learners": "575/1272",
+  "overfit_like_final_effective": "133/1269",
+  "late_collapse_rows": 3,
+  "note": "The optimizer and scheduler collapse rows are the same Momentum configuration recorded in two suites."
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460">
+<rect width="100%" height="100%" fill="#fff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253246}.title{font-size:21px;font-weight:bold}.sub{font-size:12px;fill:#64748b}.axis{font-size:12px}.cell{font-size:11px;font-weight:bold}.foot{font-size:11px;fill:#64748b}.legend{font-size:12px}</style>
+<text class="title" x="45" y="37">Planned configurations in the full study</text>
+<text class="sub" x="45" y="59">Log scale. Core is the architecture and step-size grid; the other five suites isolate one extra design family</text>
+<line x1="90" y1="360.0" x2="960" y2="360.0" stroke="#e2e8f0"/>
+<text class="axis" x="82" y="364.0" text-anchor="end">100</text>
+<line x1="90" y1="295.6" x2="960" y2="295.6" stroke="#e2e8f0"/>
+<text class="axis" x="82" y="299.6" text-anchor="end">300</text>
+<line x1="90" y1="225.0" x2="960" y2="225.0" stroke="#e2e8f0"/>
+<text class="axis" x="82" y="229.0" text-anchor="end">1,000</text>
+<line x1="90" y1="160.6" x2="960" y2="160.6" stroke="#e2e8f0"/>
+<text class="axis" x="82" y="164.6" text-anchor="end">3,000</text>
+<line x1="90" y1="90.0" x2="960" y2="90.0" stroke="#e2e8f0"/>
+<text class="axis" x="82" y="94.0" text-anchor="end">10,000</text>
+<rect x="120" y="117.1" width="90" height="242.9" fill="#4c78a8"/>
+<text class="cell" x="165" y="109.1" text-anchor="middle">6,300</text>
+<text class="axis" x="165" y="392" text-anchor="middle">Core</text>
+<rect x="260" y="271.0" width="90" height="89.0" fill="#f58518"/>
+<text class="cell" x="305" y="263.0" text-anchor="middle">456</text>
+<text class="axis" x="305" y="392" text-anchor="middle">Patterns</text>
+<rect x="400" y="308.7" width="90" height="51.3" fill="#54a24b"/>
+<text class="cell" x="445" y="300.7" text-anchor="middle">240</text>
+<text class="axis" x="445" y="392" text-anchor="middle">Optimizers</text>
+<rect x="540" y="308.7" width="90" height="51.3" fill="#e45756"/>
+<text class="cell" x="585" y="300.7" text-anchor="middle">240</text>
+<text class="axis" x="585" y="392" text-anchor="middle">Regularization</text>
+<rect x="680" y="321.8" width="90" height="38.2" fill="#72b7b2"/>
+<text class="cell" x="725" y="313.8" text-anchor="middle">192</text>
+<text class="axis" x="725" y="392" text-anchor="middle">Initialization</text>
+<rect x="820" y="314.8" width="90" height="45.2" fill="#b279a2"/>
+<text class="cell" x="865" y="306.8" text-anchor="middle">216</text>
+<text class="axis" x="865" y="392" text-anchor="middle">Schedulers</text>
+<text class="axis" transform="translate(28,230) rotate(-90)" text-anchor="middle">Configurations (log scale)</text>
+<text class="foot" x="45" y="440">Total: 7,644 configurations. Core uses 6,300 runs; the five controlled suites use 1,344.</text>
+</svg>

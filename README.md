@@ -8,17 +8,18 @@ A personal machine-learning and deep-learning experiment repository, with an emp
 
 Hands-on neural-network implementations, MNIST experiments, regularization and convolutional-network work. See the project README for implementation details, dependencies, historical results and attribution.
 
-**Featured study: [6,300-run MNIST MLP Core hyperparameter grid](01-neural-network-foundations/experiments/hyperparameters/core_study/README.md)**
+**Featured study: [7,644-run MNIST MLP hyperparameter study](01-neural-network-foundations/experiments/hyperparameters/core_study/README.md)**
 
-A systematic four-factor study of network depth, hidden-layer width, mini-batch size and learning rate, including:
+A systematic study of network depth, hidden-layer width, mini-batch size and learning rate, plus controlled comparisons of width pattern, optimizer, regularization, initialization/activation and learning-rate schedule, including:
 
 - Numerical stability and parameter interactions
 - Effective learning and convergence behavior
 - Final validation accuracy and learning-rate/batch-size trade-offs
 - Train–validation generalization gaps and overfitting-like behavior
 - Late training collapse and accuracy–training-time trade-offs
+- Cross-suite comparison and selected settings ranked by accuracy, memory, learning cost and parameter count
 
-The study includes **15 linked figures**, methodological caveats and aggregated figure data. **All reported accuracies in the Core report are validation accuracies, not independent test accuracies.**
+**All reported accuracies are validation accuracies, not independent test accuracies.**
 
 ## Reproducibility and attribution
 

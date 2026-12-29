@@ -19,13 +19,13 @@ This is **not** a mirror of the textbook repository. Personal experiments are se
 | `outputs/` | **Generated locally**, ignored by Git, never overwrites archived results |
 
 
-## New: MNIST Core grid study (6,300 configurations)
+## New: MNIST MLP hyperparameter study (7,644 configurations)
 
-The expanded PyTorch MLP study investigates the full factorial grid of **depth × width × batch size × learning rate**, holding network shape constant. It documents **numerical divergence, effective learning, validation performance, overfitting-like loss trajectories, train–validation generalization gaps, late training collapse and accuracy–compute trade-offs**.
+The expanded PyTorch MLP study has two parts in one article. The **Core grid** is the full factorial of **depth × width × batch size × learning rate**. Five **controlled suites** then isolate width pattern, optimizer, regularization, initialization/activation, and learning-rate schedule. The article also compares suites and ranks selected settings by accuracy, estimated memory, learning cost and parameter count.
 
-**[Read the complete Core study with 15 figures →](experiments/hyperparameters/core_study/README.md)**
+**[Read the complete study →](experiments/hyperparameters/core_study/README.md)**
 
-Results: **6,300 configurations; 5,169 completed; 1,131 non-finite-loss failures**. Each configuration was run once for up to 20 epochs with a fixed seed. **These are validation results, not independent test-set results.** The original large CSV outputs and local training runner are not yet part of the published repository; the report contains aggregate figure data, not a claim of full end-to-end reproduction.
+Results: **7,644 configurations; 6,507 completed; 1,137 non-finite-loss failures**. Each configuration was run once for up to 20 epochs with a fixed seed. **These are validation results, not independent test-set results.** The original large CSV outputs and local training runner are not yet part of the published repository; the report contains aggregate figure data, not a claim of full end-to-end reproduction.
 
 ## Main experiments
 
