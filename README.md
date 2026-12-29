@@ -2,6 +2,14 @@
 
 A personal machine-learning and deep-learning experiment repository, with an emphasis on **implementing models, running controlled experiments, and analyzing training behavior**.
 
+## Interactive Demo
+
+Try the handwritten digit recognition model directly in your browser.
+
+Draw a digit with a mouse, touchscreen or stylus and inspect the model's prediction, softmax scores and processed 28×28 input.
+
+**[Launch the Handwritten Digit Recognition Demo](https://mason-su.github.io/machine-learning-lab/)**
+
 ## Projects
 
 ### [01 — Neural Network Foundations](01-neural-network-foundations/README.md)

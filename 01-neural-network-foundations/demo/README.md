@@ -4,7 +4,9 @@ This module turns the best MLP from the 7,644-run MNIST hyperparameter study int
 
 ## Live Demo
 
-The public URL is recorded in the repository README after GitHub Pages deployment has been verified.
+**https://mason-su.github.io/machine-learning-lab/**
+
+The page is a static GitHub Pages site. Opening that URL is enough; no local Python environment is required.
 
 ## Model selection
 

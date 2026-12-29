@@ -17,7 +17,15 @@ This is **not** a mirror of the textbook repository. Personal experiments are se
 | `results/cnn/` | Original epoch accuracy CSV/PNG and CuPy timing log |
 | `results/checkpoints/` | Archived model checkpoints, including an owner-trained textbook-style DeepConvNet baseline |
 | `outputs/` | **Generated locally**, ignored by Git, never overwrites archived results |
+| `demo/` | Interactive handwritten-digit website using the study's best MLP |
 
+## Interactive Demo
+
+**[Open the live demo](https://mason-su.github.io/machine-learning-lab/)** · **[Demo notes](demo/README.md)**
+
+The site uses the Core-grid MLP with the highest final validation accuracy: depth 2, width 1024, batch size 16, learning rate 0.2, configuration `core_e8262e4c52951c`. The original sweep checkpoint was reused; the saved weights are the epoch-15 best-validation checkpoint of that run. Recomputed validation accuracy is 98.58%. A later frozen evaluation on the unused 10,000-image MNIST test set scored 98.52%. Those numbers are MNIST split results, not a claim about unconstrained user handwriting.
+
+Inference runs in the browser. The drawing canvas stays high-resolution; only the model input is reduced to 28×28 with crop, aspect-ratio-preserving resize, centre-of-mass centering and the same `/255` scaling used in training. The demo is a public interface to the existing study, not a new architecture search.
 
 ## New: MNIST MLP hyperparameter study (7,644 configurations)
 
