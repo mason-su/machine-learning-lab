@@ -27,6 +27,8 @@ The site uses the Core-grid MLP with the highest final validation accuracy: dept
 
 Inference runs in the browser. The drawing canvas stays high-resolution; only the model input is reduced to 28×28 with crop, aspect-ratio-preserving resize, centre-of-mass centering and the same `/255` scaling used in training. The demo is a public interface to the existing study, not a new architecture search.
 
+The page has three views. **Digit Recognition** is the original drawing and prediction interface. **Weight Explorer** shows the trained parameters, which stay fixed while you draw. **Activation Explorer** shows the current input, hidden-layer pre-activations and post-ReLU activations, logits and softmax scores. Clicking a hidden neuron links the two explorers: the activation view reports that neuron's current response, and the weight view shows its incoming weights.
+
 ## New: MNIST MLP hyperparameter study (7,644 configurations)
 
 The expanded PyTorch MLP study has two parts in one article. The **Core grid** is the full factorial of **depth × width × batch size × learning rate**. Five **controlled suites** then isolate width pattern, optimizer, regularization, initialization/activation, and learning-rate schedule. The article also compares suites and ranks selected settings by accuracy, estimated memory, learning cost and parameter count.

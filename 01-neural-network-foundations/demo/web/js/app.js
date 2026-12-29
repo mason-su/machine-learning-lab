@@ -2,6 +2,8 @@ import { DrawingCanvas } from './canvas.js';
 import { preprocessImageData } from './preprocessing.js';
 import { BrowserMLP } from './inference.js';
 import { loadModelConfig } from './model_registry.js';
+import { WeightExplorer } from './weight_explorer.js';
+import { ActivationExplorer } from './activation_explorer.js';
 
 const els = {
   canvas: document.getElementById('draw-canvas'),
@@ -16,19 +18,33 @@ const els = {
   mode: document.getElementById('preprocess-mode'),
   digit: document.getElementById('pred-digit'),
   confidence: document.getElementById('pred-confidence'),
+  persistDigit: document.getElementById('persist-digit'),
+  persistConfidence: document.getElementById('persist-confidence'),
   bars: document.getElementById('prob-bars'),
   prepTime: document.getElementById('prep-time'),
   fwdTime: document.getElementById('fwd-time'),
   e2eTime: document.getElementById('e2e-time'),
   message: document.getElementById('status-message'),
   meta: document.getElementById('model-meta'),
+  tabs: [...document.querySelectorAll('[data-view]')],
+  views: {
+    recognize: document.getElementById('view-recognize'),
+    weights: document.getElementById('view-weights'),
+    activations: document.getElementById('view-activations'),
+  },
 };
 
 const model = new BrowserMLP();
+const weightsView = new WeightExplorer(document.getElementById('view-weights'), model);
+const activationsView = new ActivationExplorer(document.getElementById('view-activations'), model, {
+  onInspect: (layerId, neuronIndex) => weightsView.selectNeuron(layerId, neuronIndex),
+});
 let config = null;
 let requestId = 0;
 let liveTimer = 0;
 let busy = false;
+let currentView = 'recognize';
+let latestResult = null;
 
 const board = new DrawingCanvas(els.canvas, {
   onStrokeEnd: () => {
@@ -48,14 +64,33 @@ function setControlsEnabled(enabled) {
   els.predictBtn.disabled = !enabled;
 }
 
+function showView(name) {
+  currentView = name;
+  Object.entries(els.views).forEach(([key, node]) => {
+    node.hidden = key !== name;
+  });
+  els.tabs.forEach((tab) => {
+    const active = tab.dataset.view === name;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  if (name === 'weights') weightsView.ensureReady();
+  if (name === 'activations') activationsView.render();
+  board.resize();
+}
+
 function clearPrediction(message) {
+  latestResult = null;
   els.digit.textContent = '—';
   els.confidence.textContent = '—';
+  els.persistDigit.textContent = '—';
+  els.persistConfidence.textContent = '—';
   els.prepTime.textContent = '—';
   els.fwdTime.textContent = '—';
   els.e2eTime.textContent = '—';
   renderBars(null, null);
   drawPreview(null);
+  activationsView.clear();
   if (message) setMessage(message, 'empty');
 }
 
@@ -137,12 +172,16 @@ async function runPrediction() {
     const result = model.predict(processed.input);
     const t3 = performance.now();
     if (current !== requestId) return;
+    latestResult = result;
     els.digit.textContent = String(result.prediction);
     els.confidence.textContent = `${(result.probabilities[result.prediction] * 100).toFixed(1)}%`;
+    els.persistDigit.textContent = String(result.prediction);
+    els.persistConfidence.textContent = `${(result.probabilities[result.prediction] * 100).toFixed(1)}%`;
     renderBars(result.probabilities, result.prediction);
     els.prepTime.textContent = formatMs(t1 - t0);
     els.fwdTime.textContent = formatMs(t3 - t2);
     els.e2eTime.textContent = formatMs(t3 - t0);
+    activationsView.update(result);
     setMessage('Prediction updated from the loaded MLP.', 'ok');
   } catch (error) {
     if (current !== requestId) return;
@@ -191,6 +230,7 @@ async function boot() {
     els.status.textContent = 'Model loaded';
     els.status.dataset.state = 'ready';
     setControlsEnabled(true);
+    if (currentView === 'weights') weightsView.ensureReady();
     setMessage('Draw a digit, then Predict. Live Prediction updates after each stroke.', 'info');
   } catch (error) {
     els.status.textContent = 'Model failed to load';
@@ -199,6 +239,9 @@ async function boot() {
   }
 }
 
+els.tabs.forEach((tab) => {
+  tab.addEventListener('click', () => showView(tab.dataset.view));
+});
 els.brush.addEventListener('input', () => {
   board.setBrushSize(els.brush.value);
   els.brushValue.textContent = els.brush.value;

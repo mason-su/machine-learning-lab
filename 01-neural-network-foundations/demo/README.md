@@ -8,6 +8,12 @@ This module turns the best MLP from the 7,644-run MNIST hyperparameter study int
 
 The page is a static GitHub Pages site. Opening that URL is enough; no local Python environment is required.
 
+The site has three views that share the same drawing and the same loaded weights:
+
+- **Digit Recognition** — draw a digit and read the prediction.
+- **Weight Explorer** — inspect trained weights and biases. These values do not change with the current drawing.
+- **Activation Explorer** — inspect the current forward pass: input, hidden pre-activations, post-ReLU activations, logits and softmax scores.
+
 ## Model selection
 
 The deployed model is the Core-grid winner:
@@ -74,6 +80,10 @@ The recommended ONNX Runtime Web path needs a multi-megabyte WASM runtime. This 
 
 The model registry currently contains one trained model. A later model can be added by shipping another weight file and registry entry, then optionally comparing predictions on the same canvas input.
 
+The browser forward pass returns every intermediate tensor in one pass: input, Hidden Layer 1 pre-activation and post-ReLU activation, Hidden Layer 2 pre-activation and post-ReLU activation, logits and softmax scores. Hidden-layer maps use a 32×32 display layout. That grid is only an indexing convenience; the neurons are not spatially arranged.
+
+Weight Explorer renders incoming-weight maps on canvas, including 28×28 maps for Hidden Layer 1. Activation Explorer uses a diverging colour scale for pre-activations and a sequential scale for post-ReLU values, with automatic or fixed scaling. Clicking a hidden neuron shows its bias, incoming weights, weighted-input map and the identity `z = sum(input × weights) + bias`, `a = ReLU(z)`. A zero ReLU output on one image is reported as inactive for that input; it is not labelled a dead neuron.
+
 ## Repository structure
 
 ```text
@@ -105,8 +115,10 @@ python -m pip install -r requirements.txt
 python scripts/train_baseline.py
 python scripts/export_model.py
 python scripts/verify_export.py
+python scripts/export_activations.py
 python -m unittest discover -s tests -v
 node tests/test_js_inference.mjs
+node tests/test_js_activations.mjs
 python -m http.server 8765 --directory web
 ```
 
@@ -116,7 +128,9 @@ Open `http://127.0.0.1:8765/`. The public site does not require this local serve
 
 The demo tests cover checkpoint loading, parameter count, validation accuracy, ONNX/JS numerical agreement, empty and extreme canvas inputs, aspect-ratio preservation, `/255` normalization, raw MNIST evaluation, and a canvas-pipeline check on enlarged MNIST digits.
 
-Browser checks on a local server covered mouse drawing, synthetic touch drawing, undo, clear, brush size, live prediction, manual prediction, preprocessing switching, the 28×28 preview, model loading, empty-input rejection, desktop layout, and a 390×844 mobile viewport. A physical phone was not available in this environment.
+Activation tests compare PyTorch intermediate tensors with the browser forward pass, check neuron-to-weight indexing, and verify `z = sum(weighted input) + bias` and `a = ReLU(z)`.
+
+Browser checks on a local server covered mouse drawing, synthetic touch drawing, undo, clear, brush size, live prediction, manual prediction, preprocessing switching, the 28×28 preview, model loading, empty-input rejection, view switching, neuron inspection, desktop layout, and a mobile viewport. A physical phone was not available in this environment.
 
 ## Deployment
 

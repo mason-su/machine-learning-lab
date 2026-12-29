@@ -18,8 +18,14 @@
     </nav>
   </header>
 
+  <nav class="view-tabs" aria-label="Demo views">
+    <button type="button" class="is-active" data-view="recognize" aria-selected="true">Digit Recognition</button>
+    <button type="button" data-view="weights" aria-selected="false">Weight Explorer</button>
+    <button type="button" data-view="activations" aria-selected="false">Activation Explorer</button>
+  </nav>
+
   <main>
-    <section class="workspace">
+    <section class="workspace persist-workspace">
       <div class="panel draw-panel">
         <div class="panel-head">
           <h2>Drawing Canvas</h2>
@@ -42,37 +48,169 @@
           </label>
           <button type="button" id="predict-btn" class="primary" disabled>Predict</button>
         </div>
+        <p class="persist-pred">Current prediction <strong id="persist-digit">—</strong> · Softmax <strong id="persist-confidence">—</strong></p>
       </div>
 
-      <div class="panel preview-panel">
-        <div class="panel-head">
-          <h2>Model Input — 28×28</h2>
-        </div>
-        <canvas id="preview-canvas" width="224" height="224" aria-label="Model input preview"></canvas>
-        <p class="hint">Pixel values shown before division by 255. The MLP receives the flattened 784-vector after that scaling.</p>
-        <label class="mode">
-          Preprocessing
-          <select id="preprocess-mode">
-            <option value="standard">Standard Preprocessing</option>
-            <option value="basic">Basic Resize</option>
-          </select>
-        </label>
-      </div>
+      <div class="view-stack">
+        <section id="view-recognize" class="view workspace-side">
+          <div class="panel preview-panel">
+            <div class="panel-head">
+              <h2>Model Input — 28×28</h2>
+            </div>
+            <canvas id="preview-canvas" width="224" height="224" aria-label="Model input preview"></canvas>
+            <p class="hint">Pixel values shown before division by 255. The MLP receives the flattened 784-vector after that scaling.</p>
+            <label class="mode">
+              Preprocessing
+              <select id="preprocess-mode">
+                <option value="standard">Standard Preprocessing</option>
+                <option value="basic">Basic Resize</option>
+              </select>
+            </label>
+          </div>
 
-      <div class="panel prediction-panel">
-        <div class="panel-head">
-          <h2>Prediction</h2>
-        </div>
-        <p class="pred-line">Predicted Digit <strong id="pred-digit">—</strong></p>
-        <p class="pred-line">Softmax Score <strong id="pred-confidence">—</strong></p>
-        <p class="hint">The softmax score is the model's output for the winning class. It is not a calibrated probability of being correct.</p>
-        <div id="prob-bars" class="bars" aria-label="Class scores"></div>
-        <dl class="timing">
-          <div><dt>Preprocessing</dt><dd id="prep-time">—</dd></div>
-          <div><dt>Forward pass</dt><dd id="fwd-time">—</dd></div>
-          <div><dt>End-to-end</dt><dd id="e2e-time">—</dd></div>
-        </dl>
-        <p id="status-message" data-kind="info">Loading the trained MLP…</p>
+          <div class="panel prediction-panel">
+            <div class="panel-head">
+              <h2>Prediction</h2>
+            </div>
+            <p class="pred-line">Predicted Digit <strong id="pred-digit">—</strong></p>
+            <p class="pred-line">Softmax Score <strong id="pred-confidence">—</strong></p>
+            <p class="hint">The softmax score is the model's output for the winning class. It is not a calibrated probability of being correct.</p>
+            <div id="prob-bars" class="bars" aria-label="Class scores"></div>
+            <dl class="timing">
+              <div><dt>Preprocessing</dt><dd id="prep-time">—</dd></div>
+              <div><dt>Forward pass</dt><dd id="fwd-time">—</dd></div>
+              <div><dt>End-to-end</dt><dd id="e2e-time">—</dd></div>
+            </dl>
+            <p id="status-message" data-kind="info">Loading the trained MLP…</p>
+          </div>
+        </section>
+
+        <section id="view-weights" class="view" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Weight Explorer</h2>
+            </div>
+            <p class="hint">These maps show trained parameters. They stay fixed while you draw. Activation Explorer shows how the same neurons respond to the current input.</p>
+            <div class="toolbar">
+              <label>Layer
+                <select id="weight-layer">
+                  <option value="hidden1">Hidden Layer 1</option>
+                  <option value="hidden2">Hidden Layer 2</option>
+                  <option value="output">Output Layer</option>
+                </select>
+              </label>
+              <label>Neuron index
+                <input id="weight-index" type="number" min="0" max="1023" value="0">
+              </label>
+            </div>
+            <div class="explorer-grid">
+              <div>
+                <h3>Neuron overview</h3>
+                <p class="hint">Colour shows the L2 norm of each neuron's incoming weights. Click a cell to inspect that neuron. The 32×32 grid is a display layout, not a spatial map.</p>
+                <canvas id="weight-overview" class="heatmap" width="32" height="32"></canvas>
+              </div>
+              <div>
+                <h3>Incoming weights</h3>
+                <canvas id="weight-map" class="heatmap" width="28" height="28"></canvas>
+                <div class="legend-row">
+                  <span id="weight-legend-min">—</span>
+                  <canvas id="weight-legend" width="180" height="12"></canvas>
+                  <span id="weight-legend-max">—</span>
+                </div>
+                <p class="hint" id="weight-map-note"></p>
+              </div>
+            </div>
+            <dl id="weight-stats" class="meta-grid"></dl>
+          </div>
+        </section>
+
+        <section id="view-activations" class="view" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Activation Explorer</h2>
+            </div>
+            <p class="hint">These values are the current forward-pass responses to the handwritten input. They change whenever the drawing or preprocessing changes. A zero ReLU output on one image does not mean the neuron is dead.</p>
+            <p class="hint" id="act-empty">Draw a digit to compute live activations.</p>
+            <div class="toolbar">
+              <label>Display
+                <select id="activation-mode">
+                  <option value="post">Post-Activation</option>
+                  <option value="pre">Pre-Activation</option>
+                </select>
+              </label>
+              <label>Scale
+                <select id="activation-scale">
+                  <option value="auto">Automatic Scale</option>
+                  <option value="fixed">Fixed Scale</option>
+                </select>
+              </label>
+              <label>Fixed min
+                <input id="activation-fixed-min" type="number" step="0.1" value="-4">
+              </label>
+              <label>Fixed max
+                <input id="activation-fixed-max" type="number" step="0.1" value="8">
+              </label>
+            </div>
+            <div class="legend-row">
+              <span id="act-legend-min">—</span>
+              <canvas id="act-legend" width="220" height="12"></canvas>
+              <span id="act-legend-max">—</span>
+            </div>
+            <div class="activation-grid">
+              <div>
+                <h3>Input — 28×28</h3>
+                <canvas id="act-input" class="heatmap" width="28" height="28"></canvas>
+              </div>
+              <div>
+                <h3>Hidden Layer 1 — 32×32 layout</h3>
+                <canvas id="act-hidden1" class="heatmap" width="32" height="32"></canvas>
+              </div>
+              <div>
+                <h3>Hidden Layer 2 — 32×32 layout</h3>
+                <canvas id="act-hidden2" class="heatmap" width="32" height="32"></canvas>
+              </div>
+            </div>
+            <div class="split-panels">
+              <div>
+                <h3>Output logits</h3>
+                <div id="act-logits" class="bars"></div>
+              </div>
+              <div>
+                <h3>Softmax scores</h3>
+                <div id="act-softmax" class="bars"></div>
+              </div>
+            </div>
+            <div class="split-panels">
+              <div>
+                <h3>Hidden Layer 1 statistics</h3>
+                <dl id="act-stats-h1" class="meta-grid"></dl>
+                <canvas id="act-hist-h1" width="280" height="90"></canvas>
+              </div>
+              <div>
+                <h3>Hidden Layer 2 statistics</h3>
+                <dl id="act-stats-h2" class="meta-grid"></dl>
+                <canvas id="act-hist-h2" width="280" height="90"></canvas>
+              </div>
+            </div>
+            <h3>Selected neuron</h3>
+            <p class="hint">Click a hidden-layer cell to inspect that neuron. z = sum(input × weights) + bias, then a = ReLU(z) for hidden layers.</p>
+            <dl id="act-inspect" class="meta-grid"></dl>
+            <div class="activation-grid">
+              <div>
+                <h3>Current input</h3>
+                <canvas id="act-inspect-input" class="heatmap" width="28" height="28"></canvas>
+              </div>
+              <div>
+                <h3>Incoming weights</h3>
+                <canvas id="act-inspect-weights" class="heatmap" width="28" height="28"></canvas>
+              </div>
+              <div>
+                <h3>Weighted input</h3>
+                <canvas id="act-inspect-weighted" class="heatmap" width="28" height="28"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 

@@ -13,9 +13,9 @@ model.load = async function loadFromDisk() {
   const buffer = weights.buffer.slice(weights.byteOffset, weights.byteOffset + weights.byteLength);
   const packed = new Float32Array(buffer);
   const architecture = [
-    { in: 784, out: 1024 },
-    { in: 1024, out: 1024 },
-    { in: 1024, out: 10 },
+    { id: 'hidden1', name: 'Hidden Layer 1', in: 784, out: 1024, relu: true },
+    { id: 'hidden2', name: 'Hidden Layer 2', in: 1024, out: 1024, relu: true },
+    { id: 'output', name: 'Output Layer', in: 1024, out: 10, relu: false },
   ];
   let offset = 0;
   this.layers = architecture.map((layer) => {

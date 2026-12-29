@@ -6,7 +6,7 @@ A personal machine-learning and deep-learning experiment repository, with an emp
 
 Try the handwritten digit recognition model directly in your browser.
 
-Draw a digit with a mouse, touchscreen or stylus and inspect the model's prediction, softmax scores and processed 28×28 input.
+Draw a digit with a mouse, touchscreen or stylus and inspect the model's prediction, softmax scores and processed 28×28 input. The same page also includes a Weight Explorer for the trained parameters and an Activation Explorer for the current forward-pass responses.
 
 **[Launch the Handwritten Digit Recognition Demo](https://mason-su.github.io/machine-learning-lab/)**
 
