@@ -1,0 +1,75 @@
+{
+  "id": "baseline_mlp",
+  "name": "Baseline MLP \u2014 Original MNIST Training",
+  "engine": "javascript-mlp",
+  "onnx": "models/baseline_mlp.onnx",
+  "weights": "models/baseline_mlp.weights.bin",
+  "architecture": [
+    784,
+    1024,
+    1024,
+    10
+  ],
+  "layers": [
+    {
+      "type": "linear",
+      "in": 784,
+      "out": 1024
+    },
+    {
+      "type": "relu"
+    },
+    {
+      "type": "linear",
+      "in": 1024,
+      "out": 1024
+    },
+    {
+      "type": "relu"
+    },
+    {
+      "type": "linear",
+      "in": 1024,
+      "out": 10
+    }
+  ],
+  "parameter_count": 1863690,
+  "activation": "ReLU",
+  "initialization": "He",
+  "optimizer": "SGD",
+  "momentum": 0,
+  "learning_rate": 0.2,
+  "learning_rate_schedule": "constant",
+  "batch_size": 16,
+  "dropout": false,
+  "weight_decay": 0,
+  "loss": "cross-entropy",
+  "epochs": 20,
+  "seed": 1234,
+  "input_normalization": "pixel / 255.0",
+  "input_shape": [
+    1,
+    784
+  ],
+  "data_augmentation": "Disabled",
+  "checkpoint": {
+    "source": "original Core sweep best_models/core.pt",
+    "id": "core_e8262e4c52951c",
+    "best_epoch": 15,
+    "best_val_acc_recorded": 0.9858,
+    "weights": "best validation checkpoint, not a newly tuned model"
+  },
+  "metrics": {
+    "validation_accuracy": 0.9858,
+    "validation_loss": 0.0675123291015625,
+    "validation_n": 5000,
+    "historical_grid_search_final_val_accuracy": 0.9858,
+    "held_out_test_accuracy": 0.9852,
+    "held_out_test_n": 10000,
+    "held_out_test_note": "Independent MNIST test evaluation after the demo model was frozen. This is not handwritten-user accuracy and was not used for model selection."
+  },
+  "selection": {
+    "criterion": "highest final validation accuracy in the 7,644-run study",
+    "study_id": "core_e8262e4c52951c"
+  }
+}

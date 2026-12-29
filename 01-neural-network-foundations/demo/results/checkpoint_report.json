@@ -1,0 +1,13 @@
+{
+  "source": "original-sweep",
+  "checkpoint": "D:\\projects\\machine-learning-lab\\01-neural-network-foundations\\demo\\checkpoints\\baseline_mlp.pt",
+  "original_checkpoint_preserved": true,
+  "parameter_count": 1863690,
+  "checkpoint_id": "core_e8262e4c52951c",
+  "best_epoch": 15,
+  "best_val_acc_recorded": 0.9858,
+  "recomputed_train_accuracy": 1.0,
+  "recomputed_val_accuracy": 0.9858,
+  "recomputed_val_loss": 0.0675123291015625,
+  "retrained": false
+}

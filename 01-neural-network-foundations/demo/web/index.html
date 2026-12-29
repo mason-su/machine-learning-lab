@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Learning Lab — Handwritten Digit Recognition</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Machine Learning Lab</p>
+      <h1>Handwritten Digit Recognition</h1>
+    </div>
+    <nav>
+      <a href="https://github.com/mason-su/machine-learning-lab">GitHub Repository</a>
+      <a href="https://github.com/mason-su/machine-learning-lab/blob/main/01-neural-network-foundations/experiments/hyperparameters/core_study/README.md">Hyperparameter Study</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="workspace">
+      <div class="panel draw-panel">
+        <div class="panel-head">
+          <h2>Drawing Canvas</h2>
+          <p id="model-status" data-state="loading">Loading model…</p>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="draw-canvas" width="560" height="560" aria-label="Drawing canvas"></canvas>
+        </div>
+        <div class="controls">
+          <button type="button" id="clear-btn">Clear</button>
+          <button type="button" id="undo-btn" disabled>Undo</button>
+          <label class="brush">
+            Brush Size
+            <input id="brush-size" type="range" min="6" max="42" value="18">
+            <span id="brush-value">18</span>
+          </label>
+          <label class="toggle">
+            <input id="live-toggle" type="checkbox" checked>
+            Live Prediction
+          </label>
+          <button type="button" id="predict-btn" class="primary" disabled>Predict</button>
+        </div>
+      </div>
+
+      <div class="panel preview-panel">
+        <div class="panel-head">
+          <h2>Model Input — 28×28</h2>
+        </div>
+        <canvas id="preview-canvas" width="224" height="224" aria-label="Model input preview"></canvas>
+        <p class="hint">Pixel values shown before division by 255. The MLP receives the flattened 784-vector after that scaling.</p>
+        <label class="mode">
+          Preprocessing
+          <select id="preprocess-mode">
+            <option value="standard">Standard Preprocessing</option>
+            <option value="basic">Basic Resize</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="panel prediction-panel">
+        <div class="panel-head">
+          <h2>Prediction</h2>
+        </div>
+        <p class="pred-line">Predicted Digit <strong id="pred-digit">—</strong></p>
+        <p class="pred-line">Softmax Score <strong id="pred-confidence">—</strong></p>
+        <p class="hint">The softmax score is the model's output for the winning class. It is not a calibrated probability of being correct.</p>
+        <div id="prob-bars" class="bars" aria-label="Class scores"></div>
+        <dl class="timing">
+          <div><dt>Preprocessing</dt><dd id="prep-time">—</dd></div>
+          <div><dt>Forward pass</dt><dd id="fwd-time">—</dd></div>
+          <div><dt>End-to-end</dt><dd id="e2e-time">—</dd></div>
+        </dl>
+        <p id="status-message" data-kind="info">Loading the trained MLP…</p>
+      </div>
+    </section>
+
+    <section class="panel meta-panel">
+      <div class="panel-head">
+        <h2>Model Information</h2>
+      </div>
+      <dl id="model-meta" class="meta-grid"></dl>
+      <p class="hint">Validation accuracy is measured on the 5,000-image split used in the hyperparameter study. Held-out test accuracy is an independent MNIST evaluation of this frozen checkpoint. Neither number is an accuracy claim for unconstrained user handwriting.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Inference runs in the browser from this project's trained MLP. No account, install, or local Python server is required.</p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

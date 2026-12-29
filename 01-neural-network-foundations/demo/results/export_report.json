@@ -1,0 +1,18 @@
+{
+  "onnx_bytes": 7455439,
+  "weights_bytes": 7454760,
+  "validation": {
+    "loss": 0.0675123291015625,
+    "accuracy": 0.9858,
+    "n": 5000,
+    "correct": 4929
+  },
+  "held_out_test": {
+    "loss": 0.0699003173828125,
+    "accuracy": 0.9852,
+    "n": 10000,
+    "correct": 9852
+  },
+  "checkpoint_id": "core_e8262e4c52951c",
+  "best_epoch": 15
+}
